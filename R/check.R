@@ -174,7 +174,7 @@ check_r_libs_env_vars <- function() {
       ## the values regardless of them referring to existing folders.
       ## We don't want to warn about these non-existing defaults.
 
-      if (var == "R_LIBS_USE") {
+      if (var == "R_LIBS_USER") {
         if (path == .expand_R_libs_env_var("%U")) {
           if (!is_dir(path)) next
         }

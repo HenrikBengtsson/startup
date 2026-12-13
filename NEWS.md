@@ -7,6 +7,9 @@
  
 ## Bug Fixes
 
+ * `startup(check = TRUE)` warned about a non-existing default
+   `R_LIBS_USER` folder (`%U`).
+
  * Setting R option `startup.time` to a `POSIXct` timestamp was
    silently ignored and fell back to `Sys.time()`.
 
