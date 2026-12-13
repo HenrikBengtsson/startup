@@ -7,6 +7,9 @@
  
 ## Bug Fixes
 
+ * `warn()` did not report on the script pathname when called from a
+   `source()`:ed file with `keep.source = TRUE`.
+
  * A startup file with multiple `<key>!=<value>` specifications, e.g.
    `NO_INTERNET!=TRUE,TUTORIAL!=TRUE.R`, was always processed if one
    of the environment variables was unset, regardless of the other

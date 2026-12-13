@@ -16,7 +16,7 @@
 #' @export
 warn <- function(..., call. = FALSE, immediate. = TRUE, domain = NULL) {
   msg <- .makeMessage(sprintf(...), domain = domain)
-  files <- unlist(find_source_traceback(), use.names = FALSE)
+  files <- names(find_source_traceback())
   if (length(files) > 0) {
     files <- paste(squote(files), collapse = "->")
     msg <- sprintf("%s: %s", files, msg)
