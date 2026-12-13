@@ -10,6 +10,31 @@
 
 ### Bug Fixes
 
+- When `R_STARTUP_FILE` / `startup.file` pointed to a missing file or
+  contained a syntax error,
+  [`startup()`](https://henrikbengtsson.github.io/startup/reference/startup.md)
+  produced an incorrect `R_STARTUP_INIT` / `startup.init` error message.
+
+- `startup(check = TRUE)` warned about a non-existing default
+  `R_LIBS_USER` folder (`%U`).
+
+- Setting R option `startup.time` to a `POSIXct` timestamp was silently
+  ignored and fell back to
+  [`Sys.time()`](https://rdrr.io/r/base/Sys.time.html).
+
+- `when=weekly` and `when=fortnightly` mixed calendar year (`%Y`) with
+  ISO week number (`%V`) instead of using ISO week-based year (`%G`),
+  which could cause scripts run around New Year’s to be skipped for the
+  rest of the year.
+
+- `startup(debug = TRUE)` threw an error when environment variable
+  `R_ENABLE_JIT` was set to a positive integer.
+
+- [`warn()`](https://henrikbengtsson.github.io/startup/reference/warn.md)
+  did not report on the script pathname when called from a
+  [`source()`](https://rdrr.io/r/base/source.html):ed file with
+  `keep.source = TRUE`.
+
 - A startup file with multiple `<key>!=<value>` specifications, e.g.
   `NO_INTERNET!=TRUE,TUTORIAL!=TRUE.R`, was always processed if one of
   the environment variables was unset, regardless of the other

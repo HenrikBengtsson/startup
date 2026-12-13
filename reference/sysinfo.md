@@ -20,10 +20,10 @@ startup::sysinfo()
 #> [1] "Linux"
 #> 
 #> $release
-#> [1] "7.0.0-38-generic"
+#> [1] "7.0.0-43-generic"
 #> 
 #> $version
-#> [1] "#38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2"
+#> [1] "#43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2"
 #> 
 #> $nodename
 #> [1] "hb-x1-2023"
