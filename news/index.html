@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">startup</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.0-9012</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.0-9015</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,12 +51,15 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p>When <code>R_STARTUP_FILE</code> / <code>startup.file</code> pointed to a missing file or contained a syntax error, <code><a href="../reference/startup.html">startup()</a></code> produced an incorrect <code>R_STARTUP_INIT</code> / <code>startup.init</code> error message.</p></li>
+<ul><li><p>Files inside version-control directories (e.g., <code>.git/</code>, <code>.hg/</code>, <code>.svn/</code>) under <code>.Renviron.d/</code> or <code>.Rprofile.d/</code> were not ignored.</p></li>
+<li><p>Calling <code><a href="../reference/on_session_enter.html">on_session_enter()</a></code> or <code><a href="../reference/on_session_enter.html">on_session_exit()</a></code> with no arguments (to list registered functions) mistakenly registered a dummy no-op function.</p></li>
+<li><p><code>startup_session_options(action = "erase")</code> and <code>startup(keep = NULL)</code> failed to remove <code>startup.session.*</code> options.</p></li>
 <li><p><code>startup(check = TRUE)</code> warned about a non-existing default <code>R_LIBS_USER</code> folder (<code>%U</code>).</p></li>
-<li><p>Setting R option <code>startup.time</code> to a <code>POSIXct</code> timestamp was silently ignored and fell back to <code><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time()</a></code>.</p></li>
-<li><p><code>when=weekly</code> and <code>when=fortnightly</code> mixed calendar year (<code>%Y</code>) with ISO week number (<code>%V</code>) instead of using ISO week-based year (<code>%G</code>), which could cause scripts run around New Year’s to be skipped for the rest of the year.</p></li>
 <li><p><code>startup(debug = TRUE)</code> threw an error when environment variable <code>R_ENABLE_JIT</code> was set to a positive integer.</p></li>
 <li><p><code><a href="../reference/warn.html">warn()</a></code> did not report on the script pathname when called from a <code><a href="https://rdrr.io/r/base/source.html" class="external-link">source()</a></code>:ed file with <code>keep.source = TRUE</code>.</p></li>
+<li><p>When <code>R_STARTUP_FILE</code> / <code>startup.file</code> pointed to a missing file or contained a syntax error, <code><a href="../reference/startup.html">startup()</a></code> produced an incorrect <code>R_STARTUP_INIT</code> / <code>startup.init</code> error message.</p></li>
+<li><p>Setting R option <code>startup.time</code> to a <code>POSIXct</code> timestamp was silently ignored and fell back to <code><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time()</a></code>.</p></li>
+<li><p><code>when=weekly</code> and <code>when=fortnightly</code> mixed calendar year (<code>%Y</code>) with ISO week number (<code>%V</code>) instead of using ISO week-based year (<code>%G</code>), which could cause scripts run around New Year’s to be skipped for the rest of the year.</p></li>
 <li><p>A startup file with multiple <code>&lt;key&gt;!=&lt;value&gt;</code> specifications, e.g. <code>NO_INTERNET!=TRUE,TUTORIAL!=TRUE.R</code>, was always processed if one of the environment variables was unset, regardless of the other specifications.</p></li>
 </ul></div>
 </div>

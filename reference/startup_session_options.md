@@ -50,18 +50,18 @@ Returns invisibly a named list of the options prefixed
 opts <- startup::startup_session_options()
 opts
 #> $startup.session.startdir
-#> [1] "/tmp/hb/Rtmpb477NH/startup"
+#> [1] "/tmp/hb/RtmpWXRQpw/startup"
 #> 
 #> $startup.session.starttime
-#> [1] "2026-12-13 09:10:22 PST"
+#> [1] "2026-12-13 11:52:01 PST"
 #> 
 #> $startup.session.starttime_iso
-#> [1] "20261213-091022"
+#> [1] "20261213-115201"
 #> 
 #> $startup.session.id
-#> [1] "RtmpMcGEM1"
+#> [1] "Rtmpr00HrP"
 #> 
 #> $startup.session.dumpto
-#> [1] "/tmp/hb/Rtmpb477NH/startup/last.dump_20261213-091022_RtmpMcGEM1"
+#> [1] "/tmp/hb/RtmpWXRQpw/startup/last.dump_20261213-115201_Rtmpr00HrP"
 #> 
 ```

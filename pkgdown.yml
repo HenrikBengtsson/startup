@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   startup-intro: startup-intro.html
-last_built: 2026-12-13T17:10Z
+last_built: 2026-12-13T19:51Z
 urls:
   reference: https://henrikbengtsson.github.io/startup/reference
   article: https://henrikbengtsson.github.io/startup/articles

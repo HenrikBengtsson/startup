@@ -10,13 +10,34 @@
 
 ### Bug Fixes
 
+- Files inside version-control directories (e.g., `.git/`, `.hg/`,
+  `.svn/`) under `.Renviron.d/` or `.Rprofile.d/` were not ignored.
+
+- Calling
+  [`on_session_enter()`](https://henrikbengtsson.github.io/startup/reference/on_session_enter.md)
+  or
+  [`on_session_exit()`](https://henrikbengtsson.github.io/startup/reference/on_session_enter.md)
+  with no arguments (to list registered functions) mistakenly registered
+  a dummy no-op function.
+
+- `startup_session_options(action = "erase")` and `startup(keep = NULL)`
+  failed to remove `startup.session.*` options.
+
+- `startup(check = TRUE)` warned about a non-existing default
+  `R_LIBS_USER` folder (`%U`).
+
+- `startup(debug = TRUE)` threw an error when environment variable
+  `R_ENABLE_JIT` was set to a positive integer.
+
+- [`warn()`](https://henrikbengtsson.github.io/startup/reference/warn.md)
+  did not report on the script pathname when called from a
+  [`source()`](https://rdrr.io/r/base/source.html):ed file with
+  `keep.source = TRUE`.
+
 - When `R_STARTUP_FILE` / `startup.file` pointed to a missing file or
   contained a syntax error,
   [`startup()`](https://henrikbengtsson.github.io/startup/reference/startup.md)
   produced an incorrect `R_STARTUP_INIT` / `startup.init` error message.
-
-- `startup(check = TRUE)` warned about a non-existing default
-  `R_LIBS_USER` folder (`%U`).
 
 - Setting R option `startup.time` to a `POSIXct` timestamp was silently
   ignored and fell back to
@@ -26,14 +47,6 @@
   ISO week number (`%V`) instead of using ISO week-based year (`%G`),
   which could cause scripts run around New Year’s to be skipped for the
   rest of the year.
-
-- `startup(debug = TRUE)` threw an error when environment variable
-  `R_ENABLE_JIT` was set to a positive integer.
-
-- [`warn()`](https://henrikbengtsson.github.io/startup/reference/warn.md)
-  did not report on the script pathname when called from a
-  [`source()`](https://rdrr.io/r/base/source.html):ed file with
-  `keep.source = TRUE`.
 
 - A startup file with multiple `<key>!=<value>` specifications, e.g.
   `NO_INTERNET!=TRUE,TUTORIAL!=TRUE.R`, was always processed if one of
