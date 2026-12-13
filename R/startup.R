@@ -338,22 +338,8 @@ startup <- function(sibling = FALSE, all = FALSE,
   if (nzchar(f)) {
     logf("Processing R_STARTUP_FILE/startup.file=%s:", squote(f))
     if (!is_file(f)) {
-      msg <- sprintf("No such file 'R_STARTUP_FILE'/'startup.file' file: %s", squote(f))
-      logf(paste("- [SKIPPING]", msg))
-      if (on_error == "error") {
-        stop(msg, call. = FALSE)
-      } else if (on_error == "warning") {
-        warning(msg, call. = FALSE)
-      } else if (on_error == "immediate.warning") {
-        warning(msg, immediate. = TRUE, call. = FALSE)
-      } else if (on_error == "message") {
-        message(msg)
-      }
-    }
-    expr <- tryCatch(parse(file = f, encoding = encoding), error = identity)
-    if (inherits(expr, "error")) {
-      msg <- sprintf("Syntax error in 'R_STARTUP_INIT'/'startup.init': %s", squote(code))
-      logf(paste("- [SKIPPED]", msg))
+      msg <- sprintf("No such 'R_STARTUP_FILE'/'startup.file' file: %s", squote(f))
+      logf("- [SKIPPING] %s", msg)
       if (on_error == "error") {
         stop(msg, call. = FALSE)
       } else if (on_error == "warning") {
@@ -364,7 +350,22 @@ startup <- function(sibling = FALSE, all = FALSE,
         message(msg)
       }
     } else {
-      eval(expr, envir = .GlobalEnv, enclos = baseenv())
+      expr <- tryCatch(parse(file = f, encoding = encoding), error = identity)
+      if (inherits(expr, "error")) {
+        msg <- sprintf("Syntax error in 'R_STARTUP_FILE'/'startup.file': %s", squote(f))
+        logf("- [SKIPPED] %s", msg)
+        if (on_error == "error") {
+          stop(msg, call. = FALSE)
+        } else if (on_error == "warning") {
+          warning(msg, call. = FALSE)
+        } else if (on_error == "immediate.warning") {
+          warning(msg, immediate. = TRUE, call. = FALSE)
+        } else if (on_error == "message") {
+          message(msg)
+        }
+      } else {
+        eval(expr, envir = .GlobalEnv, enclos = baseenv())
+      }
     }
   }
 

@@ -7,6 +7,10 @@
  
 ## Bug Fixes
 
+ * When `R_STARTUP_FILE` / `startup.file` pointed to a missing file
+   or contained a syntax error, `startup()` produced an incorrect
+   `R_STARTUP_INIT` / `startup.init` error message.
+
  * `startup(check = TRUE)` warned about a non-existing default
    `R_LIBS_USER` folder (`%U`).
 
