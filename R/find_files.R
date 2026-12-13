@@ -149,7 +149,7 @@ list_d_files <- function(paths, recursive = TRUE, filter = NULL) {
   files <- files[!is.element(basename(files), ignores)]
   files <- grep("[/\\\\](__MACOSX|[.]Trash|[.]Trashes)[/\\\\]", files, value = TRUE,
                 fixed = FALSE, invert = TRUE)
-  hidden <- grep("._", basename(files), fixed = TRUE, value = FALSE)
+  hidden <- grep("^[.]_", basename(files), fixed = FALSE, value = FALSE)
   if (length(hidden) > 0) {
     hidden_files <- files[hidden]
     hidden_names <- sub("^[.]_", "", basename(hidden_files))

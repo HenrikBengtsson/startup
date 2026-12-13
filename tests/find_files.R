@@ -52,4 +52,16 @@ print(pn)
 stopifnot(identical(basename(pn), "keep.R"))
 unlink(td, recursive = TRUE)
 
+## macOS AppleDouble files (._*) with siblings should be ignored,
+## but regular files containing '._' in the middle should be kept
+td <- tempfile("appledouble-test-")
+dir.create(td, recursive = TRUE)
+file.create(file.path(td, "keep.R"))
+file.create(file.path(td, "._keep.R"))
+file.create(file.path(td, "foo._bar.R"))
+pn <- startup:::list_d_files(paths = td)
+print(pn)
+stopifnot(identical(sort(basename(pn)), c("foo._bar.R", "keep.R")))
+unlink(td, recursive = TRUE)
+
 message("*** find_files() ... DONE")
