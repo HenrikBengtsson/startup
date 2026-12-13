@@ -7,15 +7,25 @@
  
 ## Bug Fixes
 
+ * Calling `on_session_enter()` or `on_session_exit()` with no
+   arguments (to list registered functions) mistakenly registered a
+   dummy no-op function.
+
  * `startup_session_options(action = "erase")` and `startup(keep = NULL)`
    failed to remove `startup.session.*` options.
+
+ * `startup(check = TRUE)` warned about a non-existing default
+   `R_LIBS_USER` folder (`%U`).
+
+ * `startup(debug = TRUE)` threw an error when environment variable
+   `R_ENABLE_JIT` was set to a positive integer.
+
+ * `warn()` did not report on the script pathname when called from a
+   `source()`:ed file with `keep.source = TRUE`.
 
  * When `R_STARTUP_FILE` / `startup.file` pointed to a missing file
    or contained a syntax error, `startup()` produced an incorrect
    `R_STARTUP_INIT` / `startup.init` error message.
-
- * `startup(check = TRUE)` warned about a non-existing default
-   `R_LIBS_USER` folder (`%U`).
 
  * Setting R option `startup.time` to a `POSIXct` timestamp was
    silently ignored and fell back to `Sys.time()`.
@@ -24,12 +34,6 @@
    with ISO week number (`%V`) instead of using ISO week-based year
    (`%G`), which could cause scripts run around New Year's to be
    skipped for the rest of the year.
-
- * `startup(debug = TRUE)` threw an error when environment variable
-   `R_ENABLE_JIT` was set to a positive integer.
-
- * `warn()` did not report on the script pathname when called from a
-   `source()`:ed file with `keep.source = TRUE`.
 
  * A startup file with multiple `<key>!=<value>` specifications, e.g.
    `NO_INTERNET!=TRUE,TUTORIAL!=TRUE.R`, was always processed if one

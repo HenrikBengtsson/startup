@@ -13,7 +13,7 @@ on_session_exit <- local({
     stopifnot(is.logical(append), length(append) == 1L, !is.na(append))
     stopifnot(is.logical(replace), length(replace) == 1L, !is.na(replace))
 
-    if (!is.function(fcn)) {
+    if (!is.null(fcn) && !is.function(fcn)) {
       expr <- fcn
       fcn <- function(...) NULL
       body(fcn) <- expr
@@ -31,7 +31,7 @@ on_session_exit <- local({
     }
 
     fcns <- env[["fcns"]]
-    if (is.null(fcn)) return(fcns)
+    if (is.null(fcn) && !replace) return(fcns)
 
     ## Replace?
     if (replace) fcns <- list()

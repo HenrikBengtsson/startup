@@ -68,79 +68,6 @@ on_session_enter <- local({
     "This function was added by startup::on_session_enter()"
     "Evaluate registered functions, cf. environment(.First)$fcns"
     for (fcn in fcns) {
-      local(eval(fcn(), envir = parent.frame()))
-    }
-    
-    ## Call any pre-existing .First() on the search path
-    "Call any pre-existing .First() on the search path, including"
-    "any pre-existing .First() function, cf. environment(.First)$first"
-    
-    ## Is there a .First() on the search() path excluding existing one
-    ## in the global environment?
-    e <- globalenv()
-    while (!identical(e <- parent.env(e), emptyenv())) {
-      if (exists(".First", mode = "function", envir = e, inherits = FALSE)) {
-        first <- get(".First", mode = "function", envir = e, inherits = FALSE)
-        break
-      }
-    }
-    
-    if (is.function(first)) first()
-  } ## .First()
-  
-  function(fcn = NULL, append = TRUE, replace = FALSE) {
-    stopifnot(is.logical(append), length(append) == 1L, !is.na(append))
-    stopifnot(is.logical(replace), length(replace) == 1L, !is.na(replace))
-
-    if (!is.function(fcn)) {
-      expr <- fcn
-      fcn <- function(...) NULL
-      body(fcn) <- expr
-    }
-
-    env <- environment(.First)
-    
-    ## Set up local .First()? (only once)
-    if (!isTRUE(env[["on_session_enter"]])) {
-      env <- new.env(parent = globalenv())
-      env[["first"]] <- NULL
-      env[["fcns"]] <- list()
-      env[["on_session_enter"]] <- TRUE
-      environment(.First) <<- env
-    }
-
-    ## Make sure to record any pre-existing .First() in the global environment
-    genv <- globalenv()
-    if (exists(".First", envir = genv, inherits = FALSE)) {
-      first <- get(".First", envir = genv, inherits = FALSE)
-      e <- environment(first)
-      if (!isTRUE(e[["on_session_enter"]])) env[["first"]] <- first
-    }
-
-    fcns <- env[["fcns"]]
-    if (is.null(fcn)) return(fcns)
-
-    ## Replace?
-    if (replace) fcns <- list()
-  
-    ## Append or prepend?
-    if (!is.null(fcn)) {
-      fcn <- list(fcn)
-      fcns <- if (append) c(fcns, fcn) else c(fcn, fcns)
-    }
-    
-    assign(".First", .First, envir = genv)
-
-    invisible(fcns)
-  }
-})
-
-
-on_session_enter <- local({
-  .First <- function() {
-    "This function was added by startup::on_session_enter()"
-    "Evaluate registered functions, cf. environment(.First)$fcns"
-    for (fcn in fcns) {
       local(fcn())
     }
     
@@ -148,13 +75,15 @@ on_session_enter <- local({
     "Call any pre-existing .First() on the search path, including"
     "any pre-existing .First() function, cf. environment(.First)$first"
     
-    ## Is there a .First() on the search() path excluding existing one
-    ## in the global environment?
-    e <- globalenv()
-    while (!identical(e <- parent.env(e), emptyenv())) {
-      if (exists(".First", mode = "function", envir = e, inherits = FALSE)) {
-        first <- get(".First", mode = "function", envir = e, inherits = FALSE)
-        break
+    ## If there was no pre-existing .First() in the global environment,
+    ## check if there is one on the search() path
+    if (!is.function(first)) {
+      e <- globalenv()
+      while (!identical(e <- parent.env(e), emptyenv())) {
+        if (exists(".First", mode = "function", envir = e, inherits = FALSE)) {
+          first <- get(".First", mode = "function", envir = e, inherits = FALSE)
+          break
+        }
       }
     }
     
@@ -165,7 +94,7 @@ on_session_enter <- local({
     stopifnot(is.logical(append), length(append) == 1L, !is.na(append))
     stopifnot(is.logical(replace), length(replace) == 1L, !is.na(replace))
 
-    if (!is.function(fcn)) {
+    if (!is.null(fcn) && !is.function(fcn)) {
       expr <- fcn
       fcn <- function(...) NULL
       body(fcn) <- expr
@@ -184,6 +113,8 @@ on_session_enter <- local({
         fcns <- env[["fcns"]]
       }
     }
+
+    if (is.null(fcn) && !replace) return(fcns)
 
     ## Replace?
     if (replace) fcns <- list()
