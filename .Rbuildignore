@@ -1,64 +1,14 @@
-#----------------------------
-# Git and SVN related
-#----------------------------
-^.svn
-^.git
-^.make
-INSTALL[.]md
-OVERVIEW[.]md
-CONDUCT[.]md
-CONTRIBUTING[.]md
-^docs
-^pkgdown
-
-#----------------------------
-# devtools
-#----------------------------
-^revdep
-
-#----------------------------
-# Travis-CI et al.
-#----------------------------
-^[.]travis[.]yml$
-^travis-tool[.]sh$
-^pkg-build[.]sh$
-^appveyor[.]yml$
-^covr-utils.R$
-^[.]covr[.]R$
-^[.]covr[.]rds$
-
-#----------------------------
-# R related
-#----------------------------
-last.dump*
-Rplots.pdf$
-^cran-comments[.].*$
-^vignettes/.*[.](pdf|PDF)$
-^vignettes/.*[.](r|R)$
-^vignettes/[.]install_extras$
+^[.][a-z].*/
+^docs/
+^incl/
+^pkgdown/
+^revdep/
+^CONDUCT[.]md$
+^CONTRIBUTING[.]md$
+^INSTALL[.]md$
+^OVERVIEW[.]md$
+^TODO.*[.]md$
 ^Makefile$
-^incl
-^NAMESPACE,.*[.]txt$
-^nohup.*$
-^[.]R
-^[.]benchmark
-^[.]devel
-^[.]test
-^[.]check
 ^.*[.]tar[.]gz$
-^[.]local
-^[.].pkgdown/
-^[.]docs/
-
-#----------------------------
-# Package specific
-#----------------------------
-^[.]BatchJobs[.]R$
-[.]future
-
-#----------------------------
-# Miscellaneous
-#----------------------------
-^.ghi
-^.issues
-startup-the-r-startup-process.md
+^[.]pre-commit-config.yaml$
+^CITATION\.cff$
