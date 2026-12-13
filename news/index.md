@@ -10,6 +10,9 @@
 
 ### Bug Fixes
 
+- Startup files whose filename contained `._` (not just leading `._`
+  macOS AppleDouble files) were silently ignored.
+
 - Files inside version-control directories (e.g., `.git/`, `.hg/`,
   `.svn/`) under `.Renviron.d/` or `.Rprofile.d/` were not ignored.
 

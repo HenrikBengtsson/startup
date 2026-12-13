@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">startup</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.0-9015</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.0-9016</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p>Files inside version-control directories (e.g., <code>.git/</code>, <code>.hg/</code>, <code>.svn/</code>) under <code>.Renviron.d/</code> or <code>.Rprofile.d/</code> were not ignored.</p></li>
+<ul><li><p>Startup files whose filename contained <code>._</code> (not just leading <code>._</code> macOS AppleDouble files) were silently ignored.</p></li>
+<li><p>Files inside version-control directories (e.g., <code>.git/</code>, <code>.hg/</code>, <code>.svn/</code>) under <code>.Renviron.d/</code> or <code>.Rprofile.d/</code> were not ignored.</p></li>
 <li><p>Calling <code><a href="../reference/on_session_enter.html">on_session_enter()</a></code> or <code><a href="../reference/on_session_enter.html">on_session_exit()</a></code> with no arguments (to list registered functions) mistakenly registered a dummy no-op function.</p></li>
 <li><p><code>startup_session_options(action = "erase")</code> and <code>startup(keep = NULL)</code> failed to remove <code>startup.session.*</code> options.</p></li>
 <li><p><code>startup(check = TRUE)</code> warned about a non-existing default <code>R_LIBS_USER</code> folder (<code>%U</code>).</p></li>

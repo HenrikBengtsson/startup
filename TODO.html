@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">startup</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.0-9015</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.0-9016</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,7 +45,7 @@
 
 <div id="remaining-bug-audit-todos" class="section level1">
 
-<p>Fixed so far: #1, #2, #3, #4, #5, #8, #9, #10, #11.</p>
+<p>Fixed so far: #1, #2, #3, #4, #5, #6, #8, #9, #10, #11.</p>
 <div class="section level2">
 <h2 id="high-impact">High-impact<a class="anchor" aria-label="anchor" href="#high-impact"></a></h2>
 <ul class="task-list"><li>
@@ -64,7 +64,7 @@
 <ul><li>The regex ends with <code>$</code>, so it only matches paths ending in <code>.git</code>, <code>.hg</code>, <code>.svn</code>, etc., not files inside those directories (e.g. <code>.git/HEAD</code>, <code>.git/config</code>) returned by <code>dir(..., recursive = TRUE, all.files = TRUE)</code>.</li>
 </ul></li>
 <li>
-<label><input type="checkbox"><strong>#6</strong> <code>list_d_files()</code> drops any file containing <code>._</code> anywhere in its basename (<code>R/find_files.R:152-163</code>)</label>
+<label><input type="checkbox" checked><strong>#6</strong> <code>list_d_files()</code> drops any file containing <code>._</code> anywhere in its basename (<code>R/find_files.R:152-163</code>)</label>
 <ul><li>
 <code>grep("._", basename(files), fixed = TRUE)</code> matches <code>foo._bar.R</code>, not just leading <code>._*</code> AppleDouble files. Because line 155 only strips <code>^[.]_</code>, <code>hidden_siblings</code> matches the file itself and drops it.</li>
 </ul></li>
