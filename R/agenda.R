@@ -75,14 +75,13 @@ is_when_file_done <- function(when_pathname) {
   } else if (when == "daily") {
     format <- "%Y-%m-%d"
   } else if (when == "weekly") {
-    format <- "%Y %V"
+    format <- "%G %V"
   } else if (when == "fortnightly") {
-    format <- "%Y %V"
     now_time <- get_startup_time()
-    last_year <- format(mtime, format = "%Y")
+    last_year <- format(mtime, format = "%G")
     last_week <- as.integer(format(mtime, format = "%V"))
     last_fortnight <- floor(last_week / 2)
-    now_year <- format(now_time, format = "%Y")
+    now_year <- format(now_time, format = "%G")
     now_week <- as.integer(format(now_time, format = "%V"))
     now_fortnight <- floor(now_week / 2)
     last <- sprintf("%s %02d", last_year, last_fortnight)

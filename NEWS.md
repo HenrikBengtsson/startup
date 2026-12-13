@@ -7,6 +7,11 @@
  
 ## Bug Fixes
 
+ * `when=weekly` and `when=fortnightly` mixed calendar year (`%Y`)
+   with ISO week number (`%V`) instead of using ISO week-based year
+   (`%G`), which could cause scripts run around New Year's to be
+   skipped for the rest of the year.
+
  * `startup(debug = TRUE)` threw an error when environment variable
    `R_ENABLE_JIT` was set to a positive integer.
 
