@@ -7,6 +7,9 @@
  
 ## Bug Fixes
 
+ * Files inside version-control directories (e.g., `.git/`, `.hg/`,
+   `.svn/`) under `.Renviron.d/` or `.Rprofile.d/` were not ignored.
+
  * Calling `on_session_enter()` or `on_session_exit()` with no
    arguments (to list registered functions) mistakenly registered a
    dummy no-op function.

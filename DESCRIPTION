@@ -1,5 +1,5 @@
 Package: startup
-Version: 0.23.0-9014
+Version: 0.23.0-9015
 Title: Friendly R Startup Configuration
 Depends: R (>= 2.14.0)
 Suggests: commonmark, tools, tcltk
@@ -13,4 +13,4 @@ URL: https://henrikbengtsson.github.io/startup/, https://github.com/HenrikBengts
 BugReports: https://github.com/HenrikBengtsson/startup/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
