@@ -1,3 +1,18 @@
+message("*** agenda (get_startup_time() with POSIXct option) ...")
+
+t_expected <- as.POSIXct("2020-06-15 10:30:00", tz = "UTC")
+oopts <- options(startup.time = t_expected)
+t_actual <- startup:::get_startup_time()
+options(oopts)
+stopifnot(identical(t_actual, t_expected))
+
+## Reset cached startup time before next test
+env <- environment(startup:::get_startup_time)
+env[["now"]] <- NULL
+
+message("*** agenda (get_startup_time() with POSIXct option) ... DONE")
+
+
 message("*** agenda (when=weekly / when=fortnightly) ...")
 
 ## Set startup time to Monday 2023-01-02 (ISO week 2023-W01)

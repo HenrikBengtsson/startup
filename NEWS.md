@@ -7,6 +7,9 @@
  
 ## Bug Fixes
 
+ * Setting R option `startup.time` to a `POSIXct` timestamp was
+   silently ignored and fell back to `Sys.time()`.
+
  * `when=weekly` and `when=fortnightly` mixed calendar year (`%Y`)
    with ISO week number (`%V`) instead of using ISO week-based year
    (`%G`), which could cause scripts run around New Year's to be

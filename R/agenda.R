@@ -15,7 +15,9 @@ get_startup_time <- local({
              NULL
           })
 	}
-      } else if (!inherits(time, "POSIXct")) {
+      } else if (inherits(time, "POSIXct")) {
+        now <<- time
+      } else {
         stop("Option 'startup.time' is of an unknown mode: ", mode(time))
       }
       if (is.null(now)) {
