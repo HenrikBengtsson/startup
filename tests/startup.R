@@ -61,4 +61,14 @@ options(oopts)
 message("*** startup() - exceptions ... DONE")
 
 
+message("*** startup(debug = TRUE) with R_ENABLE_JIT ...")
+
+ojit <- Sys.getenv("R_ENABLE_JIT", NA_character_)
+Sys.setenv(R_ENABLE_JIT = "3")
+res <- startup::startup(debug = TRUE, dryrun = TRUE, unload = FALSE)
+if (is.na(ojit)) Sys.unsetenv("R_ENABLE_JIT") else Sys.setenv(R_ENABLE_JIT = ojit)
+
+message("*** startup(debug = TRUE) with R_ENABLE_JIT ... DONE")
+
+
 message("*** startup() ... DONE")

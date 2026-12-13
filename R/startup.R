@@ -537,7 +537,7 @@ startup <- function(sibling = FALSE, all = FALSE,
     } else {
       value <- suppressWarnings(as.integer(jit))
       if (!is.na(value) && value > 0L) {
-        logf("  - JIT compiler enabled at level %d", jit)
+        logf("  - JIT compiler enabled at level %d", value)
         if (!"compiler" %in% loadedNamespaces()) {
           logf("  - The 'compiler' package will be loaded")
         }

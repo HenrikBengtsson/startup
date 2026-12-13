@@ -7,6 +7,9 @@
  
 ## Bug Fixes
 
+ * `startup(debug = TRUE)` threw an error when environment variable
+   `R_ENABLE_JIT` was set to a positive integer.
+
  * `warn()` did not report on the script pathname when called from a
    `source()`:ed file with `keep.source = TRUE`.
 
