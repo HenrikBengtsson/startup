@@ -7,6 +7,9 @@
  
 ## Bug Fixes
 
+ * `startup_session_options(action = "erase")` and `startup(keep = NULL)`
+   failed to remove `startup.session.*` options.
+
  * When `R_STARTUP_FILE` / `startup.file` pointed to a missing file
    or contained a syntax error, `startup()` produced an incorrect
    `R_STARTUP_INIT` / `startup.init` error message.

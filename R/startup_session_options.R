@@ -55,8 +55,8 @@ startup_session_options <- function(action = c("update", "overwrite", "erase")) 
   } else if (action == "erase") {
     opts <- options()
     opts <- opts[grep("^startup[.]session[.]", names(opts))]
-    for (name in names(opts)) opts[name] <- NULL
-    do.call(options, args = opts)
+    for (name in names(opts)) opts[name] <- list(NULL)
+    if (length(opts) > 0L) do.call(options, args = opts)
   }
 
   invisible(opts)
